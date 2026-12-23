@@ -26,3 +26,11 @@ docker compose up --build -d
 ```bash
 docker compose down
 ```
+
+## Kubernetes (minikube)
+
+Manifests are in the k8s folder: Postgres (PVC + Deployment + Service), the API Deployment (3 replicas, liveness and readiness probes, rolling update), Service, Ingress and HorizontalPodAutoscaler (CPU 50%, 3 to 6 pods).
+
+Image: laraibtariq1303/notes-api on Docker Hub (tags 1.0 and 2.0).
+
+Zero-downtime update demonstrated with kubectl set image and kubectl rollout status while sending requests: all returned HTTP 200.

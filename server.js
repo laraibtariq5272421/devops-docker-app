@@ -52,6 +52,7 @@ app.post('/notes', async (req, res) => {
   res.status(201).json(result.rows[0]);
 });
 
+app.get('/version', (req, res) => res.json({ version: '2.0' }));
 const port = process.env.PORT || 3000;
 initDb()
   .then(() => app.listen(port, () => console.log(`App running on port ${port}`)))
